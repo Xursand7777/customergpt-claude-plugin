@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "customergpt",
+  "description": "Official CustomerGPT plugins for Claude: build, train and run AI customer-support chatbots.",
+  "owner": {
+    "name": "CustomerGPT",
+    "email": "support@customergpt.ai",
+    "url": "https://customergpt.ai"
+  },
+  "plugins": [
+    {
+      "name": "customergpt",
+      "displayName": "CustomerGPT",
+      "source": "./plugins/customergpt",
+      "description": "Create, train, test and install AI customer-support chatbots built from your website, and review their conversations, leads and analytics.",
+      "category": "productivity",
+      "tags": ["customer-support", "chatbot", "mcp"]
+    }
+  ]
+}

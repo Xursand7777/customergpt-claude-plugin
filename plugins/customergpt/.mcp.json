@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "customergpt": {
+      "type": "http",
+      "url": "https://api.customergpt.ai/api/mcp",
+      "oauth": {
+        "scopes": "agents:read agents:write"
+      }
+    }
+  }
+}

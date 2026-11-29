@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "customergpt",
+  "displayName": "CustomerGPT",
+  "version": "1.0.0",
+  "description": "Create, train, test and install AI customer-support chatbots built from your website, and review their conversations, leads and analytics.",
+  "author": {
+    "name": "CustomerGPT",
+    "email": "support@customergpt.ai",
+    "url": "https://customergpt.ai"
+  },
+  "homepage": "https://customergpt.ai",
+  "repository": "https://github.com/Xursand7777/customergpt-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "customer-support",
+    "chatbot",
+    "knowledge-base",
+    "leads",
+    "live-chat",
+    "mcp"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://customergpt.ai/docs/developers/mcp",
+  "supportUrl": "https://customergpt.ai/contact",
+  "privacyPolicyUrl": "https://customergpt.ai/privacy",
+  "termsOfServiceUrl": "https://customergpt.ai/terms"
+}
