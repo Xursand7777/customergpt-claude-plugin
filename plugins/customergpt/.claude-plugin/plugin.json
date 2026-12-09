@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "customergpt",
   "displayName": "CustomerGPT",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create, train, test and install AI customer-support chatbots built from your website, and review their conversations, leads and analytics.",
   "author": {
     "name": "CustomerGPT",
@@ -20,7 +20,7 @@
     "live-chat",
     "mcp"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://customergpt.ai/docs/developers/mcp",
   "supportUrl": "https://customergpt.ai/contact",
   "privacyPolicyUrl": "https://customergpt.ai/privacy",
