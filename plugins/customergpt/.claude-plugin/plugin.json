@@ -1,9 +1,8 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "customergpt",
   "displayName": "CustomerGPT",
-  "version": "1.0.1",
-  "description": "Create, train, test and install AI customer-support chatbots built from your website, and review their conversations, leads and analytics.",
+  "version": "1.0.2",
+  "description": "Create, train and test AI customer-support chatbots built from your website, get their embed code, and review their conversations, leads and analytics.",
   "author": {
     "name": "CustomerGPT",
     "email": "support@customergpt.ai",

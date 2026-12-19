@@ -12,7 +12,7 @@
       "name": "customergpt",
       "displayName": "CustomerGPT",
       "source": "./plugins/customergpt",
-      "description": "Create, train, test and install AI customer-support chatbots built from your website, and review their conversations, leads and analytics.",
+      "description": "Create, train and test AI customer-support chatbots built from your website, get their embed code, and review their conversations, leads and analytics.",
       "category": "productivity",
       "tags": ["customer-support", "chatbot", "mcp"]
     }

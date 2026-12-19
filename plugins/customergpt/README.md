@@ -1,18 +1,16 @@
 # CustomerGPT for Claude
 
-![CustomerGPT](.claude-plugin/icon.png)
-
-Turn your website into a 24/7 AI customer-support agent without leaving Claude. Give Claude your site's address and it creates a CustomerGPT chatbot, trains it on your pages, tests its answers and hands you the one-line snippet that puts the chat widget on your site. Later, ask it what visitors asked, which leads came in and which conversations wait for a person.
+Turn your website into a 24/7 AI customer-support agent without leaving Claude. Give Claude your site's address and it creates a CustomerGPT chatbot, trains it on your pages, tests its answers and hands you the one-line embed code that puts the chat widget on your site. Later, ask it what visitors asked, which leads came in and which conversations wait for a person.
 
 ## What's inside
 
 - **MCP server** `customergpt`: the hosted CustomerGPT server at `https://api.customergpt.ai/api/mcp`, with tools for chatbots, knowledge sources, fixed answers, conversations, analytics, plan usage, team and API keys. The next section lists what each tool can do.
 - **Skills**
-  - `create-support-bot`: website URL → trained bot → tested answers → install snippet.
+  - `create-support-bot`: website URL → trained bot → tested answers → embed code.
   - `support-inbox`: leads, human escalations, summaries, replies to visitors, closing and tagging conversations.
   - `improve-bot-answers`: find why an answer is wrong, retrain or add a fixed answer, retest.
 
-No hooks, scripts, commands or local code run on your machine.
+The plugin runs no code on your machine.
 
 ## What the server's tools can do
 
@@ -44,11 +42,11 @@ The `customergpt` MCP server can read your data, change it, send messages, delet
 - `conversations_update` opens or closes a conversation and hands it to a human or back to the bot. `conversations_tag` adds or removes tags. `conversations_bulk_update` applies the same change to up to 100 conversations at once.
 - `onboarding_start` creates a temporary demo bot from a website address. `onboarding_claim` moves a demo bot into your account.
 
-If a chatbot is already installed on your website, changes to its greeting, starters, behaviour, knowledge or fixed answers reach your visitors right away. The tools publish nothing anywhere else.
+If a chatbot is already live on your website, changes to its greeting, starters, behaviour, knowledge or fixed answers reach your visitors right away. The tools publish nothing anywhere else.
 
 **Read only**
 
-`chatbots_list`, `chatbots_get`, `installation_snippet`, `sources_list`, `responses_list`, `jobs_get`, `training_status`, `conversations_list`, `conversations_get`, `analytics_get`, `account_usage`, `account_limits`, `tokens_list` and `members_list` only read data. `tokens_list` never returns key secrets.
+`chatbots_list`, `chatbots_get`, `sources_list`, `responses_list`, `jobs_get`, `training_status`, `conversations_list`, `conversations_get`, `analytics_get`, `account_usage`, `account_limits`, `tokens_list` and `members_list` only read data. One more read-only tool returns a chatbot's embed code. `tokens_list` never returns key secrets.
 
 **Payments**
 
@@ -56,33 +54,26 @@ No tool pays, buys, upgrades your plan or changes billing. Some tools use your p
 
 **Safeguards**
 
-A tool that sends, deletes, creates or changes data runs only when the call says `confirm=true`. With `dryRun=true` it checks the request and shows what would happen, without changing anything. The skills tell Claude to show you each change and wait for your approval before it runs.
+A tool that sends, deletes, creates or changes data runs only when the call sets `confirm` to true. With `dryRun` set to true it checks the request and shows what would happen, without changing anything. The skills tell Claude to show you each change and wait for your approval before it runs.
 
 ## Requirements
 
 - A CustomerGPT account on a plan with API access (Growth, Scale or Enterprise). Sign up at [customergpt.ai](https://customergpt.ai).
 - Claude Code, or Claude on the web or desktop with plugins.
 
-## Install
+## Sign in
 
-From the Claude plugin directory, or from this repository's marketplace in Claude Code:
-
-```text
-/plugin marketplace add Xursand7777/customergpt-claude-plugin
-/plugin install customergpt@customergpt
-```
-
-Then run `/mcp`, pick **customergpt** and sign in. Your browser opens the CustomerGPT consent page, which shows the permissions requested: `agents:read` (read your chatbots, knowledge and conversations) and `agents:write` (change them). You can approve or cancel, and revoke access later from the CustomerGPT dashboard.
+The plugin works with your CustomerGPT account. When you connect it, your browser opens the CustomerGPT consent page, which shows the permissions requested: `agents:read` (read your chatbots, knowledge and conversations) and `agents:write` (change them). You can approve or cancel, and revoke access later from the CustomerGPT dashboard.
 
 ## Try it
 
-- "Create a support chatbot for https://example.com and give me the install code."
+- "Create a support chatbot for https://example.com and give me the embed code."
 - "Show the leads my bot captured this week."
 - "My bot gives the wrong opening hours. Fix it."
 
 ## Data and network
 
-The plugin connects to one server only: `https://api.customergpt.ai` (MCP endpoint and OAuth sign-in). Requests carry what you ask Claude to do: chatbot settings, website URLs to train on, text you paste, and test questions. Responses can contain your chatbots' knowledge and your visitors' conversations, including contact details of captured leads. CustomerGPT stores this data as described in its [privacy policy](https://customergpt.ai/privacy). Claude keeps the OAuth token in its own credential store; the plugin itself stores no files and sends nothing to any other host.
+The plugin connects to one server only: `https://api.customergpt.ai` (MCP endpoint and OAuth sign-in). Requests carry what you ask Claude to do: chatbot details, website URLs to train on, text you paste, and test questions. Responses can contain your chatbots' knowledge and your visitors' conversations, including contact details of captured leads. CustomerGPT stores this data as described in its [privacy policy](https://customergpt.ai/privacy). Claude keeps your sign-in; the plugin itself stores no files and sends nothing to any other host.
 
 Deleting a chatbot, a knowledge source or a team member cannot be undone, and a reply to a visitor is delivered at once, so review those carefully. See [What the server's tools can do](#what-the-servers-tools-can-do) for the full list.
 
@@ -94,4 +85,4 @@ Deleting a chatbot, a knowledge source or a team member cannot be undone, and a 
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT.
